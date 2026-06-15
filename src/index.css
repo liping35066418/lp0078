@@ -1,0 +1,107 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@keyframes sunlight-move {
+  0% {
+    background-position: 0% 0%;
+    opacity: 0.3;
+  }
+  25% {
+    background-position: 50% 0%;
+    opacity: 0.5;
+  }
+  50% {
+    background-position: 100% 0%;
+    opacity: 0.6;
+  }
+  75% {
+    background-position: 50% 0%;
+    opacity: 0.4;
+  }
+  100% {
+    background-position: 0% 0%;
+    opacity: 0.3;
+  }
+}
+
+@keyframes shadow-shift {
+  0% { transform: translate(2px, 1px); }
+  25% { transform: translate(0px, 2px); }
+  50% { transform: translate(-2px, 1px); }
+  75% { transform: translate(-1px, 0px); }
+  100% { transform: translate(2px, 1px); }
+}
+
+.sunlight-overlay {
+  animation: sunlight-move 60s ease-in-out infinite;
+  background: linear-gradient(
+    135deg,
+    rgba(232, 200, 114, 0.15) 0%,
+    rgba(255, 248, 231, 0.05) 40%,
+    rgba(232, 200, 114, 0.1) 70%,
+    transparent 100%
+  );
+  background-size: 200% 200%;
+}
+
+.shadow-cell {
+  animation: shadow-shift 60s ease-in-out infinite;
+  box-shadow: 2px 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+.dragging-ghost {
+  opacity: 0.7;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+.drop-highlight {
+  background-color: rgba(91, 117, 83, 0.2);
+  border: 2px dashed #5B7553;
+}
+
+.component-enter {
+  animation: component-pop 0.3s ease-out;
+}
+
+@keyframes component-pop {
+  0% { transform: scale(0.5); opacity: 0; }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes celebrate {
+  0% { transform: scale(1); }
+  25% { transform: scale(1.1) rotate(-3deg); }
+  50% { transform: scale(1.2) rotate(3deg); }
+  75% { transform: scale(1.1) rotate(-1deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+.celebrate {
+  animation: celebrate 0.6s ease-in-out;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #F5ECD7;
+}
+::-webkit-scrollbar-thumb {
+  background: #8B6F47;
+  border-radius: 3px;
+}
