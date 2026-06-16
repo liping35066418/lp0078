@@ -1,5 +1,6 @@
 import { useGameStore } from '@/store/gameStore';
 import { useGameApi } from '@/hooks/useGameApi';
+import { updateLevelStars } from '@/lib/utils';
 import { Undo2, Trash2, CheckCircle, ArrowLeft } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
@@ -18,6 +19,7 @@ export default function Toolbar({ levelId }: ToolbarProps) {
       const result = await validateLevel(levelId, placements);
       setValidationResult(result);
       if (result.passed) {
+        updateLevelStars(levelId, result.stars);
         setShowCelebration(true);
         setTimeout(() => setShowCelebration(false), 3000);
       }

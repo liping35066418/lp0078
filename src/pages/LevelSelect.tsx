@@ -1,6 +1,7 @@
-import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useState, useEffect, useCallback } from 'react';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { useGameApi } from '@/hooks/useGameApi';
+import { loadLevelProgress, isLevelUnlocked, getLevelStars } from '@/lib/utils';
 import LevelCard from '@/components/LevelCard';
 import type { LevelSummary } from '@/types';
 
@@ -8,18 +9,30 @@ export default function LevelSelect() {
   const [levels, setLevels] = useState<LevelSummary[]>([]);
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
+  const location = useLocation();
   const { fetchLevels } = useGameApi();
 
-  useEffect(() => {
-    fetchLevels().then(data => {
-      const unlocked = data.map((l, i) => ({
+  const loadLevels = useCallback(async () => {
+    setLoading(true);
+    try {
+      const data = await fetchLevels();
+      const progress = loadLevelProgress();
+      const merged = data.map(l => ({
         ...l,
-        unlocked: i === 0,
+        unlocked: isLevelUnlocked(l.id, progress),
+        stars: getLevelStars(l.id, progress),
       }));
-      setLevels(unlocked);
+      setLevels(merged);
+    } catch {
+      // ignore
+    } finally {
       setLoading(false);
-    }).catch(() => setLoading(false));
+    }
   }, [fetchLevels]);
+
+  useEffect(() => {
+    loadLevels();
+  }, [loadLevels, location.pathname]);
 
   const handleLevelClick = (id: number) => {
     navigate(`/level/${id}`);
